@@ -28,7 +28,10 @@ def calculate_probabilities(sequence):
     """
     counts = Counter(sequence)
     total = len(sequence)
-    probabilities = {activity: count/total for activity, count in counts.items()}
+    probabilities = {
+        activity: count/total 
+        for activity, count in counts.items()
+    }
     return probabilities
 
 # Calculate probabilities
