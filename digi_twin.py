@@ -5,7 +5,6 @@ from collections import Counter
 import pandas as pd
 
 # Set random seed for reproducibility
-# np.random.seed(42)
-print(np.random.rand(3))
+np.random.seed(42)
 
 print("✅ Libraries loaded successfully!")
