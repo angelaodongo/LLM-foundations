@@ -11,3 +11,6 @@ venv/
 
 # Environment variables and secrets
 .env
+
+# Worksheet file for practice
+worksheet.py
