@@ -152,4 +152,33 @@ def calculate_conditional_probabilities(sequence):
 
   return conditional_probs
 
-    
+# PREDICTING NEXT ACTIVITY W/ CONDITIONAL PROBABILITY
+
+def predict_next_activity(current_activity, conditional_probs):
+    """
+    Predict the most likely next activity.
+
+    Args:
+        current_activity: Current activity code
+        conditional_probs: Dictionary of conditional probabilities
+
+    Returns:
+        int: Most likely next activity
+    """
+    # YOUR CODE HERE
+    # Hint: Find the activity with maximum probability given current_activity
+    if current_activity not in conditional_probs:
+        return None
+
+    next_probs = conditional_probs[current_activity]
+    most_likely_next = max(next_probs, key=next_probs.get)
+    return most_likely_next
+    # Complete this function
+
+
+# Test your function
+current = 1  # Work
+predicted = predict_next_activity(current, cond_probs)
+print(f"After {activity_names[current]}, most likely next: {activity_names.get(predicted, 'Unknown')}")
+
+# BONUS: Predict a sequence of 5 activities starting from "Work"
