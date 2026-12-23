@@ -96,6 +96,8 @@ def calculate_conditional_probabilities(sequence):
 cond_probs = calculate_conditional_probabilities(historical_activities)
 
 # Display
+# NOTE: next_probs = dictionary of probabilities of occurences that might happen next
+
 print("Conditional Probabilities: P(Next | Current)\n")
 for current, next_probs in cond_probs.items():
     print(f"After {activity_names[current]}:")
@@ -104,59 +106,12 @@ for current, next_probs in cond_probs.items():
     print()
 
 
-def calculate_conditional_probabilities(sequence):
-    # Build transitions
-    transitions = {}
-
-    for i in range(len(sequence)- 1):
-      current = sequence[i]
-      next_activity = sequence[i+1]
-
-      if current not in transitions:
-        transitions[current] = []
-
-      transitions[current].append(next_activity)
-    # Calculate conditional probabilities
-    conditional_probs = {}
-
-    for current, next_list in transitions.items():
-      counts = Counter(next_list)
-      total = len(next_list)
-
-      conditional_probs[current] = {}
-      for activity, count in counts.items():
-        conditional_probs[current][activity] = count/total
-    # Return probabilities
-    return conditional_probs
-
-from collections import Counter 
-def calculate_conditional_probabilities(sequence):
-  #transitions
-  transitions = {}
-
-  for i in range(len(sequence) - 1):
-    current = sequence[i]
-    next_activity = sequence[i+1]
-
-    if current not in transitions:
-        transitions[current] = []
-    transitions[current].append(next_activity)
-
-  #cond probabilities
-  conditional_probs = {}
-
-  for current, next_list in transitions.items():
-    frequency = Counter(next_list)
-    total = len(next_list)
-    conditional_probs[current] = {activity: count/total for activity, count in frequency.items()}
-
-  return conditional_probs
-
 # PREDICTING NEXT ACTIVITY W/ CONDITIONAL PROBABILITY
 
 def predict_next_activity(current_activity, conditional_probs):
     """
-    Predict the most likely next activity.
+    Predict the most likely next activity. Give me the activity we're currently doing and the conditional probabilities, 
+    and I'll tell you which activity is most likely to happen next.
 
     Args:
         current_activity: Current activity code
@@ -173,7 +128,6 @@ def predict_next_activity(current_activity, conditional_probs):
     next_probs = conditional_probs[current_activity]
     most_likely_next = max(next_probs, key=next_probs.get)
     return most_likely_next
-    # Complete this function
 
 
 # Test your function
@@ -182,3 +136,38 @@ predicted = predict_next_activity(current, cond_probs)
 print(f"After {activity_names[current]}, most likely next: {activity_names.get(predicted, 'Unknown')}")
 
 # BONUS: Predict a sequence of 5 activities starting from "Work"
+
+# NEURAL NETWORKS: PERCEPTRONS
+def sigmoid(x):
+    """Sigmoid activation function."""
+    return 1 / (1 + np.exp(-x))
+
+def perceptron(inputs, weights, bias):
+    """
+    Simple perceptron implementation.
+
+    Args:
+        inputs: Array of input values
+        weights: Array of weights
+        bias: Bias term
+
+    Returns:
+        float: Output after activation
+    """
+    # Calculate weighted sum
+    weighted_sum = np.dot(inputs, weights) + bias
+    # Apply activation function
+    output = sigmoid(weighted_sum)
+    return output
+
+# Example: Predicting if someone will exercise based on features
+# Features: [hours_of_sleep, free_time_hours, energy_level (0-1)]
+person_features = np.array([7, 2, 0.8])  # 7 hours sleep, 2 hours free time, high energy
+
+# Initialize random weights
+weights = np.array([0.3, 0.5, 0.7])
+bias = -0.5
+
+prediction = perceptron(person_features, weights, bias)
+print(f"Probability of exercising: {prediction:.2%}")
+print(f"Prediction: {'Will exercise' if prediction > 0.5 else 'Will not exercise'}")
