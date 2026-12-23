@@ -45,7 +45,7 @@ activity_names = {
     3: 'Social', 
     4: 'Leisure'
     }
-print("Activity Probabilities:")
+print("HISTORICAL ACTIVITY PROBABILITIES:")
 for activity, prob in sorted(probs.items()):
     print(f"  {activity_names[activity]}: {prob:.2%}")
 
@@ -98,12 +98,12 @@ cond_probs = calculate_conditional_probabilities(historical_activities)
 # Display
 # NOTE: next_probs = dictionary of probabilities of occurences that might happen next
 
-print("Conditional Probabilities: P(Next | Current)\n")
+print("CONDITIONAL PROBABILITIES: P(Next | Current)\n")
 for current, next_probs in cond_probs.items():
     print(f"After {activity_names[current]}:")
     for next_activity, prob in sorted(next_probs.items()):
         print(f"  → {activity_names[next_activity]}: {prob:.2%}")
-    print()
+    print("=========================================================")
 
 
 # PREDICTING NEXT ACTIVITY W/ CONDITIONAL PROBABILITY
@@ -133,7 +133,9 @@ def predict_next_activity(current_activity, conditional_probs):
 # Test your function
 current = 1  # Work
 predicted = predict_next_activity(current, cond_probs)
+print("PREDICTION WITH CONDITIONAL PROBABILITY")
 print(f"After {activity_names[current]}, most likely next: {activity_names.get(predicted, 'Unknown')}")
+print("=========================================================")
 
 # BONUS: Predict a sequence of 5 activities starting from "Work"
 
@@ -169,5 +171,40 @@ weights = np.array([0.3, 0.5, 0.7])
 bias = -0.5
 
 prediction = perceptron(person_features, weights, bias)
+print("PERCEPTRON EXAMPLE")
 print(f"Probability of exercising: {prediction:.2%}")
 print(f"Prediction: {'Will exercise' if prediction > 0.5 else 'Will not exercise'}")
+print("=========================================================")
+
+# PERCEPTRONS WITH DIFFERENT FEATURE COMBINATIONS
+# YOUR CODE HERE
+#sigmoid
+def sigmoid(x):
+    return 1/(1 + np.exp(-x))
+
+#perceptron
+def perceptron(inputs, weights, bias):
+    weighted_sum = np.dot(inputs, weights) + bias
+    output = sigmoid(weighted_sum)
+    return output
+
+#weights & bias
+weights = np.array([0.3, 0.5, 0.7])
+bias = -0.5
+
+#test cases
+test_cases = [
+    np.array([4, 2, 0.8]),
+    np.array([7, 4, 0.8]),
+    np.array([7, 2, 0.3]),
+]
+
+#print functions
+print("PERCEPTRONS WITH DIFFERENT TEST CASES")
+for i in range(len(test_cases)):
+    features = test_cases[i]
+    pred = perceptron(features, weights, bias)
+    print(f"Test Case {i+1}: ")
+    print(f"Probability of exercising: {pred:.2%}")
+    print(f"Prediction: {'Will exercise'if pred > 0.5 else 'Will not exercise'}")
+    print("=========================================================")
